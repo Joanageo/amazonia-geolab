@@ -6,28 +6,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amazônia GeoLab</title>
     <link rel="stylesheet" href="vendor/dist/leaflet.css">
-    <link rel="stylesheet" href="css/style.css?v=12">
+    <link rel="stylesheet" href="css/style.css?v=14">
     <script defer src="vendor/dist/leaflet.js"></script>
-    <script defer src="mapa.js?v=12"></script>
+    <script defer src="mapa.js?v=14"></script>
     <script defer src='serie.js'></script>
 </head>
 
 <body>
     <header id="inicio">
-        <div class="rotulo">Atlas de campo &nbsp; / &nbsp; 01 · Juruena</div>
-        <h1>Amazônia <em>GeoLab</em></h1>
-        <p>Rios, florestas e territórios vividos na bacia do Juruena</p>
-
-        <!-- Cada link aponta para o id de uma seção da página. -->
         <nav aria-label="Navegação principal">
+            <a class="marca" href="#inicio"><svg width="39" height="36" viewBox="0 0 39 36" aria-hidden="true"><circle cx="20" cy="13" r="11" fill="#dc5030"/><path d="M1 20Q9 15 19 20T38 20M1 26Q9 21 19 26T38 26M1 32Q9 27 19 32T38 32" fill="none" stroke="#191e39" stroke-width="3"/></svg>Amazônia <em>GeoLab</em></a>
             <ul>
-                <li><a href="#bacia">Explorar mapa ↓</a></li>
+                <li><a href="#bacia">Mapa</a></li>
+                <li><a href="#territorio">Povos<span> e território</span></a></li>
                 <li><a href="#amazonia">Pan-Amazônia</a></li>
-                <li><a href="#territorio">Povos e território</a></li>
                 <li><a href="#monitoramento">Análises</a></li>
-                <li><a href="#fontes">Fontes de dados</a></li>
+                <li><a href="#fontes">Fontes</a></li>
             </ul>
         </nav>
+        <div class="capa">
+            <div class="abertura">
+                <div class="rotulo">Atlas de campo &nbsp; / &nbsp; Vol. 01</div>
+                <h1>Bacia do <em>Juruena</em></h1>
+                <p>Explore as mudanças na paisagem e leia o que os povos do Juruena têm a dizer sobre o futuro do rio.</p>
+                <div class="atalhos"><a href="#bacia">Explorar o mapa ↓</a><a href="#territorio">Vozes do Juruena ↘</a></div>
+            </div>
+            <img src="assets/margens.svg" alt="" width="760" height="460">
+        </div>
     </header>
 
     <main>
@@ -35,7 +40,8 @@
             <span class="rotulo">01 / Mapa interativo</span>
             <h2>Fogo e desmatamento no Juruena</h2>
             <p>INPE · Focos no ano civil de 2025 e desmatamento municipal de 2020 a 2025. Clique em um município para ver sua série em hectares.</p>
-            <label class="tematico" for="tematico">Indicador municipal</label>
+            <div class="painel">
+            <div class="filtros"><div><label class="tematico" for="tematico">Indicador municipal</label>
             <select id="tematico" disabled>
                 <option value="prodes_ha">PRODES · hectares</option>
                 <option value="prodes_pct">PRODES · percentual do recorte</option>
@@ -43,13 +49,43 @@
                 <option value="focos_2025">Total de focos</option>
                 <option value="limites">Somente limites municipais</option>
             </select>
-            <label for="ano">Ano do PRODES municipal</label>
+            </div><div><label for="ano">Ano · PRODES</label>
             <select id="ano" disabled>
                 <option>2020</option><option>2021</option><option>2022</option>
                 <option>2023</option><option>2024</option><option selected>2025</option>
             </select>
-            <div id="escala" aria-live="polite">Carregando totais municipais…</div>
+            </div><div><label for="localizar">Localizar município</label>
+                    <select id="localizar" disabled><option value="">Escolha um município</option></select></div></div>
+                <div id="balanco" aria-live="polite" hidden>
+                    <div><small id="periodo"></small><strong id="soma"></strong></div>
+                    <div><small id="abrangencia"></small><strong id="quantidade"></strong></div>
+                    <div><small>Maior valor municipal</small><strong id="maior"></strong></div>
+                </div>
+                <div class="atlas">
+                    <div class="cartografia">
+                        <div id="mapa" role="region" aria-label="Mapa temático do Juruena"></div>
+                        <div class="chave"><div id="escala" aria-live="polite">Carregando totais municipais…</div>
             <small id="leitura"></small>
+</div>
+                    </div>
+                    <aside aria-label="Controles do mapa">
+            <fieldset class="camadas">
+                <legend>Camadas do mapa</legend>
+                <label><input type="checkbox" id="municipios" checked disabled> Municípios <span id="municipios-total" role="status">…</span></label>
+                <label><input type="checkbox" id="ti" disabled> Terras Indígenas <span id="ti-total" role="status">…</span></label>
+                <label><input type="checkbox" id="uc" disabled> Unidades de Conservação <span id="uc-total" role="status">…</span></label>
+                <label><input type="checkbox" id="prodes" disabled> Polígonos PRODES · 2025 <span id="prodes-total" role="status">…</span></label>
+                <label><input type="checkbox" id="focos" disabled> Focos de calor · 2025 <span id="focos-total" role="status">…</span></label>
+            </fieldset>
+
+                        <h3>Unidades hidrográficas</h3>
+                        <div id="legenda"></div>
+                        <button id="voltar">↺ Ver toda a área</button>
+                        <p id="aviso" role="status">Carregando polígonos…</p>
+                    </aside>
+                </div>
+            </div>
+            <small>Os totais se referem ao piloto inteiro, mesmo ao aproximar o mapa. Os pontos vermelhos indicam detecções de calor, não a extensão de áreas queimadas. <button id="exemplo" disabled>Explorar um polígono do PRODES</button></small>
             <details><summary>Como interpretar o PRODES?</summary>
                 <p>O percentual mostra a parcela do trecho municipal no piloto ocupada pelo incremento mapeado no ano selecionado. Dividimos a área do incremento pela área desse trecho, ambas em hectares, e multiplicamos por 100. A base de comparação inclui todos os usos da terra.</p>
                 <p>O cinza indica ausência de incremento mapeado nessa base. O recorte hidrográfico é simplificado e as classes são manuais. Para ver os polígonos individuais sobre as cores municipais, ative a camada Desmatamento.</p>
@@ -58,27 +94,6 @@
                 <p>Dividimos os focos pela área municipal dentro do piloto e multiplicamos por 1.000. A base usa limites municipais integrais do IBGE 2025 e o contorno hidrográfico simplificado das três regiões. Os polígonos exibidos são simplificados.</p>
                 <p>Em trechos pequenos, poucos pontos podem gerar valores altos. Vale de São Domingos, por exemplo, tem 2 focos em 85,43 km² no recorte. O indicador não mede risco nem extensão queimada. As classes da legenda são manuais.</p>
             </details>
-            <fieldset class="camadas">
-                <legend>Camadas do mapa</legend>
-                <label><input type="checkbox" id="municipios" checked disabled> Municípios <span id="municipios-total" role="status">…</span></label>
-                <label><input type="checkbox" id="ti" disabled> Terras Indígenas <span id="ti-total" role="status">…</span></label>
-                <label><input type="checkbox" id="uc" disabled> Unidades de Conservação <span id="uc-total" role="status">…</span></label>
-                <label><input type="checkbox" id="prodes" disabled> Desmatamento · PRODES 2025 <span id="prodes-total" role="status">…</span></label>
-                <label><input type="checkbox" id="focos" disabled> Focos de calor · 2025 <span id="focos-total" role="status">…</span></label>
-            </fieldset>
-            <small>Os totais são do recorte inteiro, inclusive interseções parciais. Os pontos vermelhos indicam detecções de calor, não a extensão de áreas queimadas. <button id="exemplo" disabled>Explorar um polígono do PRODES</button></small>
-            <div class="atlas">
-                <div id="mapa" role="region" aria-label="Mapa das unidades hidrográficas do Juruena"></div>
-                <aside>
-                    <label for="localizar">Localizar município</label>
-                    <select id="localizar" disabled><option value="">Escolha um município</option></select>
-                    <h3>Unidades hidrográficas</h3>
-                    <p>Selecione uma região na lista para aproximar.</p>
-                    <div id="legenda"></div>
-                    <button id="voltar">Ver as três regiões</button>
-                    <p id="aviso" role="status">Carregando polígonos…</p>
-                </aside>
-            </div>
             <small>Fonte: <a href="https://www.snirh.gov.br/arcgis/rest/services/INDE/Camadas/MapServer/104">IBGE e ANA · Divisão Hidrográfica Nacional, Micro RH</a>. Limites simplificados para visualização. Áreas da base original. Recorte exploratório, sem delimitação definitiva da bacia.</small>
         </section>
 
@@ -96,10 +111,24 @@
             <small>Limites simplificados para visualização · <a href="https://services2.arcgis.com/dJOijx2lWTlGQBDJ/arcgis/rest/services/RAISG_Limits/FeatureServer/24">RAISG</a> · <a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2024/">IBGE 2024</a> · <a href="#bacia">Voltar ao mapa municipal ↑</a></small>
         </section>
         <section id="territorio">
-            <span class="rotulo">Caderno de campo</span>
-            <h2>Povos e território</h2>
-            <p>Um mapa hidrográfico mostra por onde a água corre. Como os rios são nomeados, percorridos e cuidados por quem vive às suas margens?</p>
-            <p>Os limites cadastrais das Terras Indígenas não representam todas as formas de ocupação e uso do território. Esta seção será construída com materiais públicos de autoria indígena e de comunidades tradicionais, respeitando os créditos e as condições de uso.</p>
+            <span class="rotulo">Caderno de campo &nbsp; / &nbsp; Leituras</span>
+            <h2>Vozes do Juruena</h2>
+            <p>Os limites no mapa mostram onde ficam as Terras Indígenas cadastradas. Para entender como as decisões sobre o rio afetam quem vive ali, comece pela palavra dos participantes do Festival Juruena Vivo.</p>
+            <div class="leituras">
+                <article>
+                    <span class="rotulo">Documento coletivo · 2017</span>
+                    <h3>Carta da Aldeia Primavera</h3>
+                    <p>No IV Festival Juruena Vivo, nove povos indígenas e organizações da rede se manifestaram sobre obras previstas na região e defenderam o direito à consulta.</p>
+                    <p class="credito">Rikbaktsa, Apiaká, Kayabi, Munduruku, Manoki, Myky, Nambikwara, Cinta Larga, Tapayuna (Kajkwakratxi) e organizações da Rede Juruena Vivo.</p>
+                    <a href="https://amazonianativa.org.br/wp-content/uploads/2021/08/CARTA-FESTIVAL-JURUENA-2017.pdf">Ler a carta do festival (PDF) ↗</a>
+                </article>
+                <article>
+                    <span class="rotulo">Leitura de contexto · OPAN</span>
+                    <h3>Quem se reúne pelo rio?</h3>
+                    <p>O Festival Juruena Vivo aproxima povos indígenas, famílias ribeirinhas e agricultores da região. No livro <cite>Irehi</cite>, a seção sobre a rede conta como esses encontros abriram espaço para debater o futuro dos rios.</p>
+                    <a href="https://amazonianativa.org.br/wp-content/uploads/2023/09/OPAN-IREHI-Gestao-Territorial-Ambiental-TIs-MT.pdf#page=104">Conhecer a rede em Irehi (PDF) ↗</a>
+                </article>
+            </div>
         </section>
 
         <section id="monitoramento">
@@ -170,6 +199,3 @@
 </body>
 
 </html>
-
-
-

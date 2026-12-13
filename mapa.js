@@ -1,11 +1,29 @@
 // O Leaflet cuida do zoom, da navegação e do desenho dos polígonos.
-const mapa = L.map('mapa', {scrollWheelZoom:false}).setView([-11,-58],6);
+const mapa = L.map('mapa', {zoomSnap:0.25, scrollWheelZoom:false}).setView([-11,-58],6);
+// A escala acompanha o zoom. O botão alterna apenas o fundo cartográfico.
+L.control.scale({imperial:false, maxWidth:110}).addTo(mapa);
 const aviso = document.querySelector('#aviso');
 let falhaFundo = false;
 const fundo = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   maxZoom:19
 }).addTo(mapa);
+const base = L.control({position:'topright'});
+base.onAdd = () => {
+  const botao = L.DomUtil.create('button','alternar-base');
+  L.DomEvent.disableClickPropagation(botao);
+  botao.textContent = 'Fundo neutro';
+  botao.setAttribute('aria-pressed','true');
+  botao.title = 'Alternar entre fundo neutro e cores originais';
+  botao.onclick = () => {
+    const neutro = mapa.getContainer().classList.toggle('neutro');
+    botao.setAttribute('aria-pressed',String(neutro));
+    botao.textContent = neutro ? 'Fundo neutro' : 'Fundo original';
+  };
+  return botao;
+};
+mapa.getContainer().classList.add('neutro');
+base.addTo(mapa);
 fundo.on('tileerror', () => {
   if (!falhaFundo) {
     falhaFundo = true;
@@ -16,7 +34,7 @@ fundo.on('tileerror', () => {
 });
 
 // Cada feição do GeoJSON tem um nome, uma área e uma geometria.
-const cores = {'Alto Juruena':'#b33419','Baixo Juruena':'#00665f','Arinos':'#564491'};
+const cores = {'Alto Juruena':'#b33419','Baixo Juruena':'#21558b','Arinos':'#564491'};
 async function carregarRegioes() {
   const resposta = await fetch('assets/juruena.geojson');
   if (!resposta.ok) throw Error('GeoJSON indisponível');
@@ -25,6 +43,18 @@ async function carregarRegioes() {
     style: f => ({color:cores[f.properties.DMI_NM],weight:2,fillOpacity:0.32})
   }).addTo(mapa);
   const botoes = new Map();
+  let geral = true;
+  const enquadrar = () => mapa.fitBounds(regioes.getBounds(), {padding:[20,30],animate:false});
+  mapa.on('dragstart zoomstart', () => { geral = false; });
+  // Reajustar apenas a visão geral quando a área disponível mudar.
+  const tamanho = new ResizeObserver(() => {
+    mapa.invalidateSize({pan:false});
+    if (geral) {
+      enquadrar();
+      geral = true;
+    }
+  });
+  tamanho.observe(mapa.getContainer());
   limparRegiao = () => regioes.eachLayer(camada => {
     camada.setStyle({fillOpacity:0.32});
     botoes.get(camada).setAttribute('aria-pressed','false');
@@ -32,7 +62,9 @@ async function carregarRegioes() {
   function selecionar(alvo) {
     document.querySelector('#localizar').value = '';
     mapa.closePopup();
-    mapa.fitBounds((alvo || regioes).getBounds(), {padding:[12,12],animate:false});
+    if (alvo) mapa.fitBounds(alvo.getBounds(), {padding:[12,12],animate:false});
+    else enquadrar();
+    geral = !alvo;
     regioes.eachLayer(camada => {
       camada.setStyle({fillOpacity:!alvo ? 0.32 : alvo === camada ? 0.52 : 0.09});
       botoes.get(camada).setAttribute('aria-pressed', String(alvo === camada));
@@ -82,7 +114,11 @@ async function criarCamada(id, titulo, campo, cor, ordem) {
         ficha.append(nome, document.createElement('br'), titulo, document.createElement('br'),
           campo + ': ' + (atributos.detalhe || 'Não informado'));
         poligono.bindPopup(ficha, {maxWidth:210});
-        if (municipal) poligono.bindTooltip(atributos.nome, {sticky:true});
+        if (municipal) {
+          poligono.bindTooltip(atributos.nome, {sticky:true, className:'dica'});
+          poligono.on('mouseover', () => poligono.setStyle({weight:2.5}));
+          poligono.on('mouseout', () => poligono.setStyle({weight:poligono.options.fillOpacity ? 0.85 : 1.5}));
+        }
       }
     });
 
@@ -96,7 +132,7 @@ async function criarCamada(id, titulo, campo, cor, ordem) {
     }
     controle.addEventListener('change', atualizarVisibilidade);
     atualizarVisibilidade();
-    total.textContent = dados.features.length;
+    total.textContent = dados.features.length.toLocaleString('pt-BR');
     controle.disabled = false;
     if (municipal) {
       configurarCoropletico(camada, controle);
@@ -138,7 +174,7 @@ async function criarCamada(id, titulo, campo, cor, ordem) {
 }
 
 criarCamada('ti', 'Terra Indígena', 'Fase', '#862052', 420);
-criarCamada('uc', 'Unidade de Conservação', 'Esfera', '#005737', 430);
+criarCamada('uc', 'Unidade de Conservação', 'Esfera', '#165488', 430);
 criarCamada('prodes', 'Incremento de desmatamento', 'Data da imagem', '#c74300', 440);
 criarCamada('municipios', 'Município', 'Código IBGE', '#202442', 410);
 criarCamada('focos', 'INPE · Satélite de referência', 'Data da passagem', '#d00020', 450);
@@ -220,6 +256,25 @@ async function configurarCoropletico(camada, controle) {
       ano.disabled = !indicador.startsWith('prodes_');
       const chave = ano.disabled ? '2025' : ano.value;
       if (ano.disabled) ano.value = chave;
+      // As medidas do piloto permanecem estáveis durante o zoom.
+      const balanco = document.querySelector('#balanco');
+      balanco.hidden = !classes || !controle.checked;
+      if (!balanco.hidden) {
+        const fogo = ['densidade','focos_2025'].includes(indicador);
+        const total = fogo ? 'focos_2025' : 'prodes_ha';
+        const linhas = camada.getLayers().map(item => {
+          const {nome, detalhe, indicadores} = item.feature.properties;
+          return {nome, ...indicadores, ...series[detalhe][chave]};
+        });
+        const soma = linhas.reduce((n,m) => n + m[total],0);
+        const maior = linhas.reduce((a,b) => a[indicador] >= b[indicador] ? a : b);
+        const unidades = {prodes_ha:' ha',prodes_pct:'%',densidade:' por 1.000 km²',focos_2025:' focos'};
+        document.querySelector('#periodo').textContent = (fogo ? 'Focos' : 'PRODES')+' · piloto '+chave;
+        document.querySelector('#soma').textContent = Math.round(soma).toLocaleString('pt-BR')+unidades[total];
+        document.querySelector('#abrangencia').textContent = fogo ? 'Municípios com focos' : 'Municípios com desmatamento';
+        document.querySelector('#quantidade').textContent = linhas.filter(m => m[total]>0).length+' de '+linhas.length;
+        document.querySelector('#maior').textContent = maior.nome+' · '+maior[indicador].toLocaleString('pt-BR',{maximumFractionDigits:2})+unidades[indicador];
+      }
       escala.replaceChildren();
       escala.hidden = !classes || !controle.checked;
       leitura.textContent = !controle.checked ? 'Camada municipal desativada.' :
@@ -231,7 +286,7 @@ async function configurarCoropletico(camada, controle) {
       for (const [, rotulo, cor] of classes || []) {
         const faixa = document.createElement('span');
         faixa.style.setProperty('--cor', cor);
-        faixa.textContent = rotulo + (indicador === 'prodes_pct' ? '%' : indicador === 'prodes_ha' ? ' ha' : '');
+        faixa.textContent = rotulo;
         escala.append(faixa);
       }
       camada.eachLayer(item => {
@@ -244,7 +299,7 @@ async function configurarCoropletico(camada, controle) {
         }
         const valor = anual[indicador] ?? indicadores[indicador];
         const cor = classes.find(([limite]) => valor <= limite)[2];
-        item.setStyle({color:'#47323a',weight:1,dashArray:null,fillColor:cor,fillOpacity:0.93});
+        item.setStyle({color:'#47323a',weight:0.85,dashArray:null,fillColor:cor,fillOpacity:0.95});
         const texto = indicador === 'prodes_ha' ? formatar(valor)+' ha' :
           indicador === 'prodes_pct' ? formatar(valor)+'% do recorte' :
           indicador === 'densidade' ? formatar(valor)+' focos/1.000 km²' : valor+' focos';
@@ -291,7 +346,7 @@ async function adicionarLimite(id, estilo, ordem) {
   }
 }
 Promise.all([
-  adicionarLimite('pan',{color:'#006657',fillOpacity:0.19,weight:3},410),
+  adicionarLimite('pan',{color:'#21558b',fillOpacity:0.19,weight:3},410),
   adicionarLimite('legal',{color:'#462066',dashArray:'8 5',fillOpacity:0.09,weight:3},420),
   adicionarLimite('juruena',{color:'#8c1515',fillColor:'#e73622',fillOpacity:0.9,weight:1},430)
 ]).then(limites => {
@@ -344,5 +399,3 @@ function compararMunicipios(camada, seletor) {
   ordem.onchange = atualizar;
   atualizar();
 }
-
-

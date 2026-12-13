@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" fill="none">
+<defs>
+ <pattern id="luz" patternUnits="userSpaceOnUse" width="115" height="14"><path d="M0 3h55m12 0h9m9 6h30M16 10h19" stroke="#ffedc5" stroke-width="2"/></pattern>
+ <pattern id="tracos" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#301838" opacity=".28"/></pattern>
+ <g id="palma" fill="#191e39">
+  <path d="M0 0Q-9-62 6-118Q-5-48 7 0Z"/>
+  <path d="M5-113Q-34-139-64-94Q-39-112-38-106L-32-111L-33-105Q-15-115 5-113M5-113Q-42-99-37-61Q-31-82-24-80L-25-85Q-14-102 5-113M5-113Q-3-157-55-151L-39-144L-37-146L-31-140Q-17-137 5-113M5-113Q-7-160 24-174Q9-156 12-146L9-150Q4-134 5-113M5-113Q33-164 70-137Q48-140 48-134L44-137Q26-130 5-113M5-113Q57-129 68-81L49-100L47-97Q33-112 5-113M5-113Q44-98 25-65Q26-85 18-85L21-88Z"/>
+ </g>
+ <path id="ave" d="M0 0q15-4 23 8Q33-8 47-7Q33-3 24 14Q14 3 0 0" fill="#191e39"/>
+ <path id="mata" d="M0 0q6-15 17-11q8-12 14-6q4-14 24-9q5-6 9 3q23-6 25 11q12-8 18 2q13-13 24-6q5-8 16-6q16-15 27 0q15-5 17 7q13 0 20 15v24H0Z"/>
+ <path id="rio" d="M357 253Q622 261 452 282C268 303 193 304 397 334S826 382 386 460H81C339 387 531 404 334 365S109 303 378 280Q590 262 357 253Z"/>
+</defs>
+<circle cx="428" cy="227" r="180" fill="#f0643e"/>
+<circle cx="428" cy="227" r="156" fill="#ffb755"/>
+<circle cx="428" cy="227" r="192" stroke="#ffb755" stroke-dasharray="1 7" stroke-width="4"/>
+<path d="M246 161h113m-155 9h104m202-41h168m-195 8h72m-214 67h197" stroke="#ffebbb" stroke-width="3"/>
+<use href="#ave" transform="translate(346 113) scale(.8)"/><use href="#ave" transform="translate(391 144) scale(.5)"/><use href="#ave" transform="translate(308 134) scale(.4)"/>
+<path d="M126 202Q245 130 395 220Q522 165 608 179T760 110V460H126" fill="#b43936"/>
+<path d="M97 231Q248 160 389 234Q490 214 620 175T760 160V460H97" fill="#6e2948"/>
+<path d="M97 231Q248 160 389 234Q490 214 620 175T760 160V460H97" fill="url(#tracos)"/>
+<g fill="#433054">
+ <use href="#mata" x="153" y="235"/><use href="#mata" x="317" y="249"/><use href="#mata" x="501" y="228"/><use href="#mata" x="641" y="212"/>
+</g>
+<path fill="#191e39" d="M0 0H76Q89 223 373 249L508 253L760 210V460H0Z"/>
+<g fill="#191e39"><use href="#mata" x="54" y="216"/><use href="#mata" x="529" y="234"/><use href="#mata" x="616" y="194"/></g>
+<use href="#palma" transform="translate(621 236) rotate(-22) scale(1.13)"/><use href="#palma" transform="translate(717 210) rotate(12) scale(.83)"/><use href="#palma" transform="translate(220 233) rotate(14) scale(.53)"/>
+<use href="#rio" fill="#f28148"/><use href="#rio" fill="url(#luz)" opacity=".8"/>
+<path stroke="#f9af67" stroke-width="1.5" d="M350 273Q52 290 189 344T39 449M322 269Q33 291 155 343T0 436M566 284Q340 314 598 336T705 438M587 277Q375 307 619 328T740 447M612 267Q427 298 660 319T763 444"/>
+<g transform="translate(26 134) scale(.55)" fill="#191e39"><path d="M348 347q69 10 134-1l-22 14h-93Z"/><circle cx="410" cy="324" r="6"/><path d="M402 352l3-21q7-4 11 0l12 20Z"/><path stroke="#191e39" stroke-width="3" d="M400 329l42 38m-12-11 10 13"/></g>
+</svg>

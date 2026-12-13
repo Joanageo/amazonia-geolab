@@ -1,9 +1,9 @@
 /* 1. Cores reutilizáveis em toda a página */
 :root {
-    --indigo: #202442;
-    --urucum: #a13922;
-    --areia: #fff5df;
-    --ocre: #ffc467;
+    --indigo: #191e39;
+    --urucum: #a33422;
+    --areia: #faf3e6;
+    --ocre: #ffb755;
 }
 
 /* 2. O texto dos elementos filhos herda a fonte e a cor do body. */
@@ -17,16 +17,6 @@ body {
 }
 
 /* 3. Cabeçalho e paisagem do rio decorativas */
-header {
-    background-color: var(--indigo);
-    background-image: url("../assets/rio.svg");
-    background-repeat: no-repeat;
-    background-position: right center;
-    background-size: auto 100%;
-    color: white;
-    padding: 3rem max(6%, (100% - 1000px) / 2);
-}
-
 .rotulo {
     font: bold 0.8rem/1.5 Consolas, monospace;
     text-transform: uppercase;
@@ -46,43 +36,10 @@ h1, h2 {
     margin: 0.6rem 0;
 }
 
-h1 {
-    font-size: clamp(2.4rem, 5.5vw, 5rem);
-}
-
-header p {
-    max-width: 50ch;
-}
-
-/* 4. Só a lista do menu fica horizontal. */
-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    list-style: none;
-    padding: 0;
-    margin: 1.4rem 0 0;
-}
-
-nav a {
-    display: block;
-    padding: 0.5rem 1rem;
-    border: 1px solid #ebbd93;
-    border-radius: 2rem;
-    color: white;
-    font-size: 1rem;
-    text-decoration: none;
-}
-
-nav a:hover, nav a:focus-visible {
-    background-color: var(--ocre);
-    color: var(--indigo);
-}
-
 /* 5. Conteúdo e rodapé centralizados */
 main, footer {
     width: 88%;
-    max-width: 1000px;
+    max-width: 1160px;
     margin: 0 auto;
 }
 
@@ -120,13 +77,6 @@ footer a {
     text-underline-offset: 0.2em;
 }
 
-/* A ilustração é decorativa. O mapa usa dados geográficos separados. */
-header { border-bottom: 7px solid #d74c27; background-size: min(48%, 690px) auto; background-position:right bottom }
-h1 em { color:var(--ocre) }
-header p { max-width:36ch; font-size:1.2rem }
-nav ul { max-width:540px }
-nav a { background:var(--indigo); padding:.35rem .75rem; font-size:.92rem }
-nav li:first-child a { background:var(--ocre); color:var(--indigo) }
 .atlas { display:grid; grid-template-columns: 1fr 320px; margin:1.5rem 0 .6rem }
 #mapa { height:475px; background:#e7e2cc }
 aside { background:#f4e3c4; padding:22px; font-size:1rem }
@@ -137,18 +87,6 @@ button { font:inherit; color:var(--indigo); background:transparent; border:0; pa
 #legenda button[aria-pressed="true"], button:hover { font-weight:bold }
 #voltar,small a { text-decoration:underline; color:var(--urucum) }
 small,#aviso { display:block; font-size:.88rem }
-@media(max-width:1000px){
- header { background-size:44% auto }
- header p,nav ul { max-width:55% }
- h1 { max-width:55% }
-}
-@media(max-width:760px){
- .atlas { grid-template-columns:100% }
- #mapa { height:380px }
- header { padding:2rem 6% 42vw; background-size:72% auto }
- header p,nav ul,h1 { max-width:100% }
-}
-
 /* Os contornos repetem a cor e o traço usados no mapa. */
 .camadas { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 10px; padding:0; border:0; min-width:0 }
 .camadas legend { font-weight:bold; padding:0 0 8px }
@@ -156,7 +94,7 @@ small,#aviso { display:block; font-size:.88rem }
 .camadas input { width:18px; height:18px; margin:0; flex-shrink:0; cursor:pointer; accent-color:var(--indigo) }
 .camadas label:has(:checked) { background:#fffdf6 }
 .camadas span { font-weight:bold; padding-left:8px; border-left:5px solid #862052 }
-#uc-total { border-left:5px dashed #005737 }
+#uc-total { border-left:5px dashed #165488 }
 #prodes-total { border-color:#c74300 }
 #municipios-total { border-color:var(--indigo); border-left-style:dotted }
 #focos-total { border:none; padding:0 }
@@ -171,7 +109,7 @@ aside { min-width:0 }
 #escala:not([hidden]) { display:flex; gap:12px 20px; flex-wrap:wrap; margin:12px 0; font-size:1rem }
 #escala span::before { content:""; display:inline-block; background:var(--cor); border:1px solid #55353365; width:22px; height:14px; vertical-align:middle; margin-right:6px }
 #contexto { height:clamp(360px,58vh,600px); background:#e7e2cc; margin:16px 0 }
-#pan + b { border-bottom:3px solid #006657 }
+#pan + b { border-bottom:3px solid #21558b }
 #legal + b { border-bottom:3px dashed #462066 }
 #recentrar { text-decoration:underline; color:var(--urucum) }
 #tematico { display:block; width:min(100%,380px); font:inherit; padding:10px; margin:6px 0 16px; border:1px solid var(--indigo); background:#fffdf6; color:var(--indigo); border-radius:6px }
@@ -191,7 +129,7 @@ aside { min-width:0 }
 .serie th,.serie td { padding:8px 0; text-align:right }
 .serie th:first-child { text-align:left }
 .serie tr > :nth-child(2) { width:60%; padding:8px 3% }
-.serie td:first-of-type::after { content:""; display:block; margin-top:4px; height:10px; border-radius:3px; background:linear-gradient(to right, var(--tom,#87c9c2) var(--barra),#ffffff1a var(--barra)) }
+.serie td:first-of-type::after { content:""; display:block; margin-top:4px; height:10px; border-radius:3px; background:linear-gradient(to right, var(--tom,#e48c74) var(--barra),#ffffff1a var(--barra)) }
 .serie .pico { --tom:var(--ocre); color:var(--ocre); font-weight:bold }
 .serie thead { border-bottom:1px solid #ffffff50 }
 #ano { font:inherit; color:var(--indigo); background:white; padding:5px 10px; margin:6px; border:1px solid var(--indigo); border-radius:6px }
@@ -203,3 +141,127 @@ aside { min-width:0 }
 .historico td:nth-child(2)::after { display:block; content:""; height:7px; width:var(--medida); background:var(--urucum) }
 .historico td:last-child { text-align:right }
 .historico .atual { background:var(--ocre); font-weight:bold }
+
+
+/* A marca e a navegação compartilham o mesmo eixo do atlas. */
+nav,.abertura { width:88%; max-width:1160px; margin:auto }
+nav,nav ul,.marca,.atalhos { display:flex; align-items:center }
+nav { justify-content:space-between; gap:12px; padding:18px 0; flex-wrap:wrap }
+nav ul { gap:clamp(14px,2.5vw,36px); flex-wrap:wrap; padding:0; margin:0; list-style:none }
+nav a,.atalhos a { font-size:1rem; font-weight:600; text-decoration:none; color:var(--indigo) }
+nav a:hover,.leituras a:hover { color:var(--urucum); text-decoration:underline }
+.marca { font: bold 1.5rem Georgia,serif; letter-spacing:-.04em }
+.marca svg { margin-right:10px }
+.marca em { color:var(--urucum); margin-left:.21em }
+.capa { position:relative; isolation:isolate; background:var(--indigo); color:var(--areia); overflow:hidden; border-bottom:6px solid #d74c27 }
+.capa img { position:absolute; right:max(0px, (100% - 1440px)/2); bottom:0; width:min(59%,850px); height:auto; z-index:-1 }
+.abertura { padding:clamp(40px,4vw,66px) 0 }
+.abertura .rotulo::before { content:""; display:inline-block; width:37px; height:2px; vertical-align:middle; background:currentColor; margin-right:14px }
+h1 { font-size:clamp(4rem,7.3vw,7rem); line-height:.95; margin:20px 0 }
+h1 em { display:block; color:var(--ocre) }
+.abertura p { max-width:min(44%,39ch); font-size:1.15rem; line-height:1.5 }
+.atalhos { margin-top:26px; gap:20px; flex-wrap:wrap; max-width:50% }
+.atalhos a:first-child { padding:12px 18px; background:var(--ocre); border-radius:4px }
+.atalhos a:last-child { color:var(--areia); border-bottom:1px solid #ffb755 }
+.atalhos a:hover { background:var(--areia); color:var(--indigo) }
+:focus-visible { outline:3px solid #387fc7; outline-offset:4px }
+section { padding:clamp(30px,4vw,64px) 0; border-color:#ccbca7 }
+#bacia>p { max-width:86ch }
+.filtros { display:flex; flex-wrap:wrap; gap:12px 22px; margin-top:20px }
+.filtros>div { min-width:0 }
+.filtros label { font-size:.95rem; font-weight:600 }
+.filtros #ano,.filtros #tematico { display:block; max-width:100%; width:100%; height:46px; box-sizing:border-box; margin:4px 0; padding:6px 12px; background:#fffdf6; border-radius:4px }
+.atlas { border:1px solid #ccbaa2; border-radius:10px; overflow:hidden }
+aside { background:#f1e4cf }
+.camadas label:has(:checked) { border-color:var(--urucum); background:#fffdf6 }
+#territorio { border-top:5px solid var(--urucum) }
+.leituras { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:28px }
+.leituras article { display:flex; flex-direction:column; background:#f1e4cf; padding:clamp(18px,3vw,38px); border-left:4px solid var(--urucum) }
+.leituras article+article { border-color:var(--indigo) }
+.leituras h3 { font:normal 2rem/1.1 Georgia,serif; color:var(--indigo); margin:14px 0 4px }
+.credito { font-size:.93rem }
+.leituras a { margin-top:auto; padding-top:16px; font-weight:600; color:var(--urucum); text-underline-offset:4px }
+#fontes a { color:var(--urucum) }
+footer { padding:24px 0 }
+@media(max-width:900px){
+ .atlas,.leituras { grid-template-columns:100% }
+ nav ul { gap:8px 15px }
+ nav ul a { font-size:.9rem }
+ .capa img { width:62% }
+ .atalhos { gap:14px }
+}
+@media(max-width:740px){
+ body { font-size:16px }
+ nav { padding:14px 0 }
+ .abertura { padding:28px 0 0 }
+ .abertura p,.atalhos { max-width:100% }
+ h1 { font-size:clamp(2.5rem,10vw,4rem); margin:14px 0 }
+ h1 em { display:inline }
+ .capa img { position:relative; display:block; width:100%; margin:0 auto }
+ .atalhos { margin-top:16px }
+ .atalhos a { font-size:.9rem }
+ .atalhos a:first-child { padding:10px }
+ #mapa { height:410px }
+ .filtros>div { width:100% }
+ .camadas label { font-size:.93rem; padding:7px }
+}
+@media(max-width:510px){
+ nav a span { display:none }
+ nav ul { width:100%; justify-content:space-between; gap:6px }
+ nav ul a { font-size:clamp(.75rem,3.5vw,.9rem) }
+}
+
+/* Atlas municipal. A dessaturação afeta apenas os mosaicos do fundo. */
+#mapa.neutro .leaflet-tile-pane { filter:grayscale(1) contrast(.76) brightness(1.12) sepia(.14) }
+.painel { margin:24px 0 12px; border:1px solid #ccbca7; border-radius:12px; overflow:hidden; background:#fffdf6 }
+.painel .filtros { display:grid; grid-template-columns:1.1fr .55fr 1fr; margin:0; padding:12px 20px 16px }
+.painel .filtros select { background:white; font:inherit; color:var(--indigo); border:1px solid #b7a991; height:44px; border-radius:5px; padding:6px 10px; margin:4px 0 0; width:100%; box-sizing:border-box }
+#balanco:not([hidden]) { display:grid; grid-template-columns:1fr 1fr 2fr; background:var(--indigo); color:var(--areia); padding:16px 0 }
+#balanco div { padding:0 20px }
+#balanco div+div { border-left:1px solid #ffffff40 }
+#balanco small { font:700 .76rem/1.5 Consolas,monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--ocre) }
+#balanco strong { display:block; font:normal 1.6rem/1.25 Georgia,serif; margin-top:4px }
+#balanco #maior { font:600 1.08rem/1.5 "Segoe UI",sans-serif }
+.painel .atlas { grid-template-columns:minmax(0,1fr) 310px; margin:0; border:0; border-radius:0 }
+.cartografia { display:flex; flex-direction:column; min-width:0 }
+#mapa { height:500px; flex:auto; background:#ece8dd }
+#mapa .leaflet-bar,.alternar-base { border:0; box-shadow:0 2px 8px #191e3930; border-radius:6px; overflow:hidden }
+#mapa .leaflet-bar a,.alternar-base { color:var(--indigo); background:#fffdf6 }
+.alternar-base { padding:9px 13px; font-weight:600 }
+.alternar-base[aria-pressed=true]::before { content:"✓ "; color:var(--urucum) }
+#mapa .leaflet-tooltip.dica { background:var(--indigo); color:white; border:0; font-weight:600; padding:8px 12px }
+.dica::before { display:none }
+#mapa .leaflet-popup-content-wrapper { border-top:5px solid var(--urucum); background:#fffdf6; color:var(--indigo) }
+#mapa .leaflet-popup-content { font-size:13px; line-height:1.45 }
+#mapa .leaflet-popup-content strong { font: bold 17px Georgia,serif }
+.chave { padding:14px 16px; border-top:1px solid #dfd3c0 }
+#escala:not([hidden]) { display:grid; grid-template-columns:repeat(6,1fr); margin:0 0 7px; gap:3px; font-size:.84rem; text-align:center; font-variant-numeric:tabular-nums }
+#escala span::before { display:block; width:auto; height:11px; margin:0 0 4px; border:0 }
+.painel aside { background:#faf3e6; padding:16px; border-left:1px solid #dfd3c0 }
+.painel .camadas { margin:0 0 16px; gap:5px }
+.painel .camadas legend,.painel aside h3 { font:normal 1.36rem/1.5 Georgia,serif; color:var(--indigo) }
+.painel .camadas label { width:100%; padding:9px 8px; font-size:.91rem; line-height:1.35; border-radius:5px }
+.painel .camadas span { margin-left:auto }
+#voltar { padding:10px 12px; margin:16px 0 0; text-decoration:none; background:var(--indigo); color:var(--areia); width:100%; border-radius:4px }
+#aviso { line-height:1.45 }
+@media(max-width:900px){
+ .painel .atlas { grid-template-columns:100% }
+ .painel aside { border:0 }
+ .painel .camadas label { width:auto }
+ .painel .filtros { grid-template-columns:1fr 1fr; gap:8px }
+ .painel .filtros>div:first-child { grid-column:1/-1 }
+ #balanco:not([hidden]) { grid-template-columns:1fr 1fr; gap:12px 0 }
+ #balanco div:last-child { grid-column:1/-1; border-left:0 }
+}
+@media(max-width:620px){
+ .painel .filtros,.chave { padding:12px }
+ .painel .filtros { grid-template-columns:minmax(110px, .7fr) 1fr }
+ .painel .filtros label { font-size:.83rem }
+ #balanco div { padding:0 12px }
+ #balanco small { font-size:.69rem; letter-spacing:.02em }
+ #balanco strong { font-size:1.3rem }
+ #balanco #maior { font-size:.93rem }
+ #mapa { height:420px }
+ #escala:not([hidden]) { grid-template-columns:repeat(3,1fr); gap:6px 3px; font-size:.75rem }
+ .painel .camadas label { width:100% }
+}
