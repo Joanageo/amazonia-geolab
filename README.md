@@ -1,8 +1,8 @@
-# Amazônia GeoLab | Juruena
+# JGCN Amazônia | Bacia do Juruena
 
 [Explorar o mapa interativo](https://joanageo.github.io/amazonia-geolab/)
 
-Estudo independente de Joana Nascimento sobre a distribuição do desmatamento e dos focos de calor em três regiões hidrográficas do Juruena. O recorte piloto usa limites simplificados.
+Primeiro atlas do [JGCN Portfólio](https://joanageo.github.io/), de [Joana Nascimento](https://github.com/Joanageo). Estudo independente sobre a distribuição do desmatamento e dos focos de calor em três regiões hidrográficas do Juruena. O recorte piloto usa limites simplificados.
 
 ## Como explorar
 

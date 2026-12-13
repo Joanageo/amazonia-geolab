@@ -150,9 +150,10 @@ nav { justify-content:space-between; gap:12px; padding:18px 0; flex-wrap:wrap }
 nav ul { gap:clamp(14px,2.5vw,36px); flex-wrap:wrap; padding:0; margin:0; list-style:none }
 nav a,.atalhos a { font-size:1rem; font-weight:600; text-decoration:none; color:var(--indigo) }
 nav a:hover,.leituras a:hover { color:var(--urucum); text-decoration:underline }
-.marca { font: bold 1.5rem Georgia,serif; letter-spacing:-.04em }
-.marca svg { margin-right:10px }
-.marca em { color:var(--urucum); margin-left:.21em }
+.marca { display:flex; align-items:baseline; gap:9px; font:26px Georgia,serif; letter-spacing:-.03em; color:var(--indigo); text-decoration:none }
+.marca b { font:800 1em "Segoe UI",sans-serif; letter-spacing:-.05em }
+.marca svg { align-self:center }
+.marca em { color:var(--urucum) }
 .capa { position:relative; isolation:isolate; background:var(--indigo); color:var(--areia); overflow:hidden; border-bottom:6px solid #d74c27 }
 .capa img { position:absolute; right:max(0px, (100% - 1440px)/2); bottom:0; width:min(59%,850px); height:auto; z-index:-1 }
 .abertura { padding:clamp(40px,4vw,66px) 0 }
@@ -265,3 +266,10 @@ footer { padding:24px 0 }
  #escala:not([hidden]) { grid-template-columns:repeat(3,1fr); gap:6px 3px; font-size:.75rem }
  .painel .camadas label { width:100% }
 }
+
+/* Identidade do atlas e assinatura do portfólio */
+footer,.assinatura { display:flex; align-items:center; gap:20px; flex-wrap:wrap }
+footer { justify-content:space-between; font-size:1rem }
+.abertura .rotulo a { color:inherit; text-underline-offset:4px }
+.assinatura p { margin:0 }
+.assinatura .marca:hover { text-decoration:underline }

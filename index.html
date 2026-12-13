@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazônia GeoLab</title>
+    <title>JGCN Amazônia · Bacia do Juruena | Joana Nascimento</title>
+    <meta name="author" content="Joana Nascimento">
+    <meta name="description" content="Atlas interativo de Joana Nascimento sobre desmatamento, focos de calor e territórios na região do Juruena.">
     <link rel="stylesheet" href="vendor/dist/leaflet.css">
-    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="css/style.css?v=16">
     <script defer src="vendor/dist/leaflet.js"></script>
     <script defer src="mapa.js?v=14"></script>
     <script defer src='serie.js'></script>
@@ -15,7 +17,7 @@
 <body>
     <header id="inicio">
         <nav aria-label="Navegação principal">
-            <a class="marca" href="#inicio"><svg width="39" height="36" viewBox="0 0 39 36" aria-hidden="true"><circle cx="20" cy="13" r="11" fill="#dc5030"/><path d="M1 20Q9 15 19 20T38 20M1 26Q9 21 19 26T38 26M1 32Q9 27 19 32T38 32" fill="none" stroke="#191e39" stroke-width="3"/></svg>Amazônia <em>GeoLab</em></a>
+            <a class="marca" href="#inicio"><svg width="39" height="36" viewBox="0 0 39 36" aria-hidden="true"><circle cx="20" cy="13" r="11" fill="#dc5030"/><path d="M1 20Q9 15 19 20T38 20M1 26Q9 21 19 26T38 26M1 32Q9 27 19 32T38 32" fill="none" stroke="#191e39" stroke-width="3"/></svg><b>JGCN</b> <em>Amazônia</em></a>
             <ul>
                 <li><a href="#bacia">Mapa</a></li>
                 <li><a href="#territorio">Povos<span> e território</span></a></li>
@@ -26,7 +28,7 @@
         </nav>
         <div class="capa">
             <div class="abertura">
-                <div class="rotulo">Atlas de campo &nbsp; / &nbsp; Vol. 01</div>
+                <div class="rotulo"><a href="https://joanageo.github.io/">JGCN Portfólio</a> &nbsp; / &nbsp; Atlas 01</div>
                 <h1>Bacia do <em>Juruena</em></h1>
                 <p>Explore as mudanças na paisagem e leia o que os povos do Juruena têm a dizer sobre o futuro do rio.</p>
                 <div class="atalhos"><a href="#bacia">Explorar o mapa ↓</a><a href="#territorio">Vozes do Juruena ↘</a></div>
@@ -193,7 +195,12 @@
     </main>
 
     <footer>
-        <p>Projeto independente de <a href="https://github.com/Joanageo">Joana Nascimento</a>.</p>
+        <div class="assinatura">
+            <div><a class="marca" href="https://joanageo.github.io/"><b>JGCN</b> <em>Portfólio</em></a>
+                <p>Atlas independente de <a href="https://github.com/Joanageo">Joana Nascimento</a>.</p>
+                <a href="https://github.com/Joanageo/amazonia-geolab">Código e consultas SQL ↗</a>
+            </div>
+        </div>
         <a href="#inicio">Voltar ao início</a>
     </footer>
 </body>
