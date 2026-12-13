@@ -1,0 +1,205 @@
+/* 1. Cores reutilizáveis em toda a página */
+:root {
+    --indigo: #202442;
+    --urucum: #a13922;
+    --areia: #fff5df;
+    --ocre: #ffc467;
+}
+
+/* 2. O texto dos elementos filhos herda a fonte e a cor do body. */
+body {
+    margin: 0;
+    background-color: var(--areia);
+    color: #343048;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+/* 3. Cabeçalho e paisagem do rio decorativas */
+header {
+    background-color: var(--indigo);
+    background-image: url("../assets/rio.svg");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: auto 100%;
+    color: white;
+    padding: 3rem max(6%, (100% - 1000px) / 2);
+}
+
+.rotulo {
+    font: bold 0.8rem/1.5 Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--urucum);
+}
+
+header .rotulo {
+    color: var(--ocre);
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin: 0.6rem 0;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5.5vw, 5rem);
+}
+
+header p {
+    max-width: 50ch;
+}
+
+/* 4. Só a lista do menu fica horizontal. */
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0 0;
+}
+
+nav a {
+    display: block;
+    padding: 0.5rem 1rem;
+    border: 1px solid #ebbd93;
+    border-radius: 2rem;
+    color: white;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+nav a:hover, nav a:focus-visible {
+    background-color: var(--ocre);
+    color: var(--indigo);
+}
+
+/* 5. Conteúdo e rodapé centralizados */
+main, footer {
+    width: 88%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid #bccfc5;
+}
+
+h2 {
+    color: var(--indigo);
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h3 {
+    margin-bottom: 0;
+    color: var(--urucum);
+}
+
+p {
+    max-width: 68ch;
+    margin: 0.6rem 0;
+}
+
+#fontes li {
+    margin-bottom: 0.6rem;
+}
+
+footer {
+    padding: 2rem 0;
+    font-size: 1rem;
+}
+
+footer a {
+    color: var(--urucum);
+    text-underline-offset: 0.2em;
+}
+
+/* A ilustração é decorativa. O mapa usa dados geográficos separados. */
+header { border-bottom: 7px solid #d74c27; background-size: min(48%, 690px) auto; background-position:right bottom }
+h1 em { color:var(--ocre) }
+header p { max-width:36ch; font-size:1.2rem }
+nav ul { max-width:540px }
+nav a { background:var(--indigo); padding:.35rem .75rem; font-size:.92rem }
+nav li:first-child a { background:var(--ocre); color:var(--indigo) }
+.atlas { display:grid; grid-template-columns: 1fr 320px; margin:1.5rem 0 .6rem }
+#mapa { height:475px; background:#e7e2cc }
+aside { background:#f4e3c4; padding:22px; font-size:1rem }
+aside h3 { margin:0 }
+button { font:inherit; color:var(--indigo); background:transparent; border:0; padding:10px 0; cursor:pointer }
+#legenda button { display:flex; align-items:center; gap:9px; width:100%; border-bottom:1px solid #bcaa8e }
+#legenda button::before { content:""; background:var(--cor); width:14px; height:14px; border-radius:50% }
+#legenda button[aria-pressed="true"], button:hover { font-weight:bold }
+#voltar,small a { text-decoration:underline; color:var(--urucum) }
+small,#aviso { display:block; font-size:.88rem }
+@media(max-width:1000px){
+ header { background-size:44% auto }
+ header p,nav ul { max-width:55% }
+ h1 { max-width:55% }
+}
+@media(max-width:760px){
+ .atlas { grid-template-columns:100% }
+ #mapa { height:380px }
+ header { padding:2rem 6% 42vw; background-size:72% auto }
+ header p,nav ul,h1 { max-width:100% }
+}
+
+/* Os contornos repetem a cor e o traço usados no mapa. */
+.camadas { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 10px; padding:0; border:0; min-width:0 }
+.camadas legend { font-weight:bold; padding:0 0 8px }
+.camadas label { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:1rem; padding:8px 12px; border:1px solid #bca88a; border-radius:8px }
+.camadas input { width:18px; height:18px; margin:0; flex-shrink:0; cursor:pointer; accent-color:var(--indigo) }
+.camadas label:has(:checked) { background:#fffdf6 }
+.camadas span { font-weight:bold; padding-left:8px; border-left:5px solid #862052 }
+#uc-total { border-left:5px dashed #005737 }
+#prodes-total { border-color:#c74300 }
+#municipios-total { border-color:var(--indigo); border-left-style:dotted }
+#focos-total { border:none; padding:0 }
+#focos-total::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; background:#d00020; margin-right:6px }
+.camadas label { max-width:100%; box-sizing:border-box }
+#localizar { width:100%; padding:8px; margin:5px 0 12px; font:inherit; color:var(--indigo); background:var(--areia); border:1px solid #967958 }
+aside { min-width:0 }
+#exemplo { text-decoration:underline; color:var(--urucum); padding:0 }
+
+.tematico { font-weight:600; cursor:pointer }
+.tematico input { width:18px; height:18px; accent-color:var(--urucum) }
+#escala:not([hidden]) { display:flex; gap:12px 20px; flex-wrap:wrap; margin:12px 0; font-size:1rem }
+#escala span::before { content:""; display:inline-block; background:var(--cor); border:1px solid #55353365; width:22px; height:14px; vertical-align:middle; margin-right:6px }
+#contexto { height:clamp(360px,58vh,600px); background:#e7e2cc; margin:16px 0 }
+#pan + b { border-bottom:3px solid #006657 }
+#legal + b { border-bottom:3px dashed #462066 }
+#recentrar { text-decoration:underline; color:var(--urucum) }
+#tematico { display:block; width:min(100%,380px); font:inherit; padding:10px; margin:6px 0 16px; border:1px solid var(--indigo); background:#fffdf6; color:var(--indigo); border-radius:6px }
+#bacia summary { font-size:1rem; color:var(--urucum); cursor:pointer; margin-top:8px }
+
+.comparacao { background:var(--indigo); color:var(--areia); padding:clamp(16px,4vw,36px); border-radius:14px; margin:2rem 0 }
+#ordenar { display:block; max-width:100%; font:inherit; padding:6px; margin:8px 0; border-radius:5px; background:var(--areia); color:var(--indigo) }
+#ranking button { display:flex; flex-wrap:wrap; width:100%; justify-content:space-between; color:inherit; text-align:left; gap:2px 16px; font-size:1rem }
+#ranking button::after { content:""; width:100%; height:7px; background:linear-gradient(to right,var(--ocre) var(--largura),#ffffff26 var(--largura)); border-radius:5px }
+#ranking button:hover strong { color:var(--ocre); text-decoration:underline }
+.comparacao small { display:block; margin-top:14px }
+#monitoramento summary { cursor:pointer; color:var(--urucum); font-weight:bold }
+
+.serie { margin:1.5rem 0; padding:clamp(12px,3vw,32px); background:var(--indigo); color:var(--areia); border-radius:14px }
+.serie figcaption { font-weight:700; font-size:1.15em }
+.serie table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin:1rem 0; font-size:clamp(14px,2vw,18px) }
+.serie th,.serie td { padding:8px 0; text-align:right }
+.serie th:first-child { text-align:left }
+.serie tr > :nth-child(2) { width:60%; padding:8px 3% }
+.serie td:first-of-type::after { content:""; display:block; margin-top:4px; height:10px; border-radius:3px; background:linear-gradient(to right, var(--tom,#87c9c2) var(--barra),#ffffff1a var(--barra)) }
+.serie .pico { --tom:var(--ocre); color:var(--ocre); font-weight:bold }
+.serie thead { border-bottom:1px solid #ffffff50 }
+#ano { font:inherit; color:var(--indigo); background:white; padding:5px 10px; margin:6px; border:1px solid var(--indigo); border-radius:6px }
+#ano:disabled { opacity:.55 }
+.historico { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin-top:5px }
+.historico caption { font-weight:700; padding:4px 0 }
+.historico td { padding:2px 3px }
+.historico td:nth-child(2) { width:42% }
+.historico td:nth-child(2)::after { display:block; content:""; height:7px; width:var(--medida); background:var(--urucum) }
+.historico td:last-child { text-align:right }
+.historico .atual { background:var(--ocre); font-weight:bold }

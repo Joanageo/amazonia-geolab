@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazônia GeoLab</title>
+    <link rel="stylesheet" href="vendor/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css?v=12">
+    <script defer src="vendor/dist/leaflet.js"></script>
+    <script defer src="mapa.js?v=12"></script>
+    <script defer src='serie.js'></script>
+</head>
+
+<body>
+    <header id="inicio">
+        <div class="rotulo">Atlas de campo &nbsp; / &nbsp; 01 · Juruena</div>
+        <h1>Amazônia <em>GeoLab</em></h1>
+        <p>Rios, florestas e territórios vividos na bacia do Juruena</p>
+
+        <!-- Cada link aponta para o id de uma seção da página. -->
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="#bacia">Explorar mapa ↓</a></li>
+                <li><a href="#amazonia">Pan-Amazônia</a></li>
+                <li><a href="#territorio">Povos e território</a></li>
+                <li><a href="#monitoramento">Análises</a></li>
+                <li><a href="#fontes">Fontes de dados</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="bacia">
+            <span class="rotulo">01 / Mapa interativo</span>
+            <h2>Fogo e desmatamento no Juruena</h2>
+            <p>INPE · Focos no ano civil de 2025 e desmatamento municipal de 2020 a 2025. Clique em um município para ver sua série em hectares.</p>
+            <label class="tematico" for="tematico">Indicador municipal</label>
+            <select id="tematico" disabled>
+                <option value="prodes_ha">PRODES · hectares</option>
+                <option value="prodes_pct">PRODES · percentual do recorte</option>
+                <option value="densidade">Densidade · focos por 1.000 km²</option>
+                <option value="focos_2025">Total de focos</option>
+                <option value="limites">Somente limites municipais</option>
+            </select>
+            <label for="ano">Ano do PRODES municipal</label>
+            <select id="ano" disabled>
+                <option>2020</option><option>2021</option><option>2022</option>
+                <option>2023</option><option>2024</option><option selected>2025</option>
+            </select>
+            <div id="escala" aria-live="polite">Carregando totais municipais…</div>
+            <small id="leitura"></small>
+            <details><summary>Como interpretar o PRODES?</summary>
+                <p>O percentual mostra a parcela do trecho municipal no piloto ocupada pelo incremento mapeado no ano selecionado. Dividimos a área do incremento pela área desse trecho, ambas em hectares, e multiplicamos por 100. A base de comparação inclui todos os usos da terra.</p>
+                <p>O cinza indica ausência de incremento mapeado nessa base. O recorte hidrográfico é simplificado e as classes são manuais. Para ver os polígonos individuais sobre as cores municipais, ative a camada Desmatamento.</p>
+            </details>
+            <details><summary>Como interpretar a densidade?</summary>
+                <p>Dividimos os focos pela área municipal dentro do piloto e multiplicamos por 1.000. A base usa limites municipais integrais do IBGE 2025 e o contorno hidrográfico simplificado das três regiões. Os polígonos exibidos são simplificados.</p>
+                <p>Em trechos pequenos, poucos pontos podem gerar valores altos. Vale de São Domingos, por exemplo, tem 2 focos em 85,43 km² no recorte. O indicador não mede risco nem extensão queimada. As classes da legenda são manuais.</p>
+            </details>
+            <fieldset class="camadas">
+                <legend>Camadas do mapa</legend>
+                <label><input type="checkbox" id="municipios" checked disabled> Municípios <span id="municipios-total" role="status">…</span></label>
+                <label><input type="checkbox" id="ti" disabled> Terras Indígenas <span id="ti-total" role="status">…</span></label>
+                <label><input type="checkbox" id="uc" disabled> Unidades de Conservação <span id="uc-total" role="status">…</span></label>
+                <label><input type="checkbox" id="prodes" disabled> Desmatamento · PRODES 2025 <span id="prodes-total" role="status">…</span></label>
+                <label><input type="checkbox" id="focos" disabled> Focos de calor · 2025 <span id="focos-total" role="status">…</span></label>
+            </fieldset>
+            <small>Os totais são do recorte inteiro, inclusive interseções parciais. Os pontos vermelhos indicam detecções de calor, não a extensão de áreas queimadas. <button id="exemplo" disabled>Explorar um polígono do PRODES</button></small>
+            <div class="atlas">
+                <div id="mapa" role="region" aria-label="Mapa das unidades hidrográficas do Juruena"></div>
+                <aside>
+                    <label for="localizar">Localizar município</label>
+                    <select id="localizar" disabled><option value="">Escolha um município</option></select>
+                    <h3>Unidades hidrográficas</h3>
+                    <p>Selecione uma região na lista para aproximar.</p>
+                    <div id="legenda"></div>
+                    <button id="voltar">Ver as três regiões</button>
+                    <p id="aviso" role="status">Carregando polígonos…</p>
+                </aside>
+            </div>
+            <small>Fonte: <a href="https://www.snirh.gov.br/arcgis/rest/services/INDE/Camadas/MapServer/104">IBGE e ANA · Divisão Hidrográfica Nacional, Micro RH</a>. Limites simplificados para visualização. Áreas da base original. Recorte exploratório, sem delimitação definitiva da bacia.</small>
+        </section>
+
+        <section id="amazonia">
+            <span class="rotulo">Escala continental</span>
+            <h2>Do Juruena à Pan-Amazônia</h2>
+            <p>Compare o recorte brasileiro da Amazônia Legal com o limite internacional adotado pela RAISG. O preenchimento em vermelho identifica o piloto do Juruena.</p>
+            <fieldset class="camadas">
+                <legend>Limites de referência</legend>
+                <label><input type="checkbox" id="pan" checked disabled> <b>Pan-Amazônia · RAISG</b></label>
+                <label><input type="checkbox" id="legal" checked disabled> <b>Amazônia Legal · IBGE</b></label>
+                <button id="recentrar">Ver extensão completa</button>
+            </fieldset>
+            <div id="contexto" role="region" aria-label="Mapa comparativo da Amazônia"></div>
+            <small>Limites simplificados para visualização · <a href="https://services2.arcgis.com/dJOijx2lWTlGQBDJ/arcgis/rest/services/RAISG_Limits/FeatureServer/24">RAISG</a> · <a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/amazonia_legal/2024/">IBGE 2024</a> · <a href="#bacia">Voltar ao mapa municipal ↑</a></small>
+        </section>
+        <section id="territorio">
+            <span class="rotulo">Caderno de campo</span>
+            <h2>Povos e território</h2>
+            <p>Um mapa hidrográfico mostra por onde a água corre. Como os rios são nomeados, percorridos e cuidados por quem vive às suas margens?</p>
+            <p>Os limites cadastrais das Terras Indígenas não representam todas as formas de ocupação e uso do território. Esta seção será construída com materiais públicos de autoria indígena e de comunidades tradicionais, respeitando os créditos e as condições de uso.</p>
+        </section>
+
+        <section id="monitoramento">
+            <span class="rotulo">02 / Análise</span>
+            <h2>Como evoluiu o desmatamento no Juruena?</h2>
+            <p id="leitura-serie" role="status">Carregando a série do PRODES…</p>
+            <figure class="serie" hidden>
+                <figcaption>Desmatamento anual no recorte piloto · PRODES 2020–2025</figcaption>
+                <table>
+                    <thead><tr><th scope="col">Ano</th><th scope="col">Área (ha)</th><th scope="col">Variação anual</th></tr></thead>
+                    <tbody id="anos"></tbody>
+                </table>
+                <small>A barra ocre destaca o maior valor. A variação compara cada ano ao anterior, com os valores antes do arredondamento. A série começa em 2020.</small>
+            </figure>
+            <details>
+                <summary>O que entra no cálculo?</summary>
+                <p>Para cada ano de referência do PRODES, recortamos os polígonos do INPE pelo mesmo limite do piloto e unimos as partes sobrepostas antes de medir. Cada barra representa a área nova mapeada naquele ano. Uma queda indica que a área nova foi menor que no ano anterior. Isso não significa recuperação da vegetação.</p>
+            </details>
+            <h2>Onde se concentrou o desmatamento em 2025?</h2>
+            <p>No ano PRODES 2025, o INPE mapeou <strong>35.019 ha</strong> de desmatamento no recorte piloto. Nova Maringá, Porto dos Gaúchos e Juara reuniram <strong>62,8%</strong> dessa área. Quando comparamos a parcela desmatada de cada trecho municipal, Itanhangá passa à frente de Juara e assume o terceiro lugar.</p>
+            <div class="comparacao">
+                <label for="ordenar">Comparar os cinco maiores valores de 2025 por</label>
+                <select id="ordenar" disabled>
+                    <option value="prodes_ha">Desmatamento em hectares</option>
+                    <option value="prodes_pct">Percentual desmatado</option>
+                    <option value="focos_2025">Total de focos</option>
+                    <option value="densidade">Focos por 1.000 km²</option>
+                </select>
+                <div id="ranking" aria-live="polite">Carregando a comparação…</div>
+                <small>Selecione uma linha para abrir o município no mapa. As barras comparam cada valor ao maior da lista. Só entra no cálculo a parte do município dentro do piloto.</small>
+            </div>
+            <h3>Por que dois focos colocam Vale de São Domingos em terceiro?</h3>
+            <p>Apenas 85,4 km² do município ficam no piloto. Dividir os dois focos por essa área e multiplicar por mil resulta em <strong>23,4 focos por 1.000 km²</strong>. Nesse trecho, um único foco a mais elevaria a densidade em 11,7. Por isso, vale conferir a contagem junto com a taxa.</p>
+            <p>Os focos cobrem o ano civil de 2025. O PRODES usa outro período de referência. A presença dos dois no mesmo município não demonstra que o fogo causou o desmatamento.</p>
+            <h3>Até 10 km dos limites das Terras Indígenas</h3>
+            <p>Encontramos desmatamento em <strong>14 das 24 faixas externas</strong> analisadas. Juntas, elas abrangem 3,90 milhões de hectares no piloto. O PRODES registrou <strong>5.120 ha</strong> nessa área, ou 0,13% da superfície das faixas e 14,6% de todo o desmatamento do piloto.</p>
+            <details>
+                <summary>Como calculamos o entorno e evitamos a dupla contagem</summary>
+                <p>Partimos dos limites completos da Funai, criamos uma faixa de 10 km e retiramos o interior da própria Terra Indígena. Só então recortamos cada faixa pelo piloto. Uma faixa pode alcançar outra Terra Indígena. No total conjunto, cada área sobreposta conta uma única vez.</p>
+                <p>Os 10 km são uma escolha para este estudo. A proximidade por si só não identifica responsáveis nem permite concluir que houve ilegalidade.</p>
+            </details>
+        </section>
+
+        <section id="fontes">
+            <span class="rotulo">03 / Referências</span>
+            <h2>Fontes de dados</h2>
+            <p>Camadas recortadas para visualização nas três unidades hidrográficas. Use os limites originais para medições. Os totais podem incluir pequenas interseções de borda.</p>
+            <p><a href="https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/Brasil_sat_ref/">INPE · Programa Queimadas</a> — focos do satélite de referência de janeiro a dezembro de 2025. Várias detecções podem corresponder a um mesmo incêndio. O ano de referência do PRODES e o ano civil dos focos são recortes temporais distintos.</p>
+            <ul>
+                <li><a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/Brasil/">IBGE · Malha municipal 2025</a> — limites, nomes e códigos municipais. A lista aproxima o mapa sem filtrar os totais.</li>
+                <li><a href="https://terrabrasilis.dpi.inpe.br/geonetwork/srv/eng/catalog.search#/metadata/2b439f5a-b53d-4d56-9937-99026a205e9e">INPE · TerraBrasilis</a> — incrementos anuais do PRODES Amazônia Legal, série de 2020 a 2025. Os polígonos individuais e os focos correspondem a 2025. Não são alertas em tempo real. A data da imagem não determina o dia do desmatamento.</li>
+                <li><a href="https://geoserver.funai.gov.br/geoserver/ows?service=WFS&amp;request=GetCapabilities">Funai</a> — Terras Indígenas, camada tis_poligonais, consultada em 13/12/2026.</li>
+                <li><a href="https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac">MMA · CNUC</a> — Unidades de Conservação, julho de 2026. Apenas registros com polígonos.</li>
+            </ul>
+            <p>Fontes previstas para as próximas etapas:</p>
+            <ul>
+                <li>Agência Nacional de Águas e Saneamento Básico (ANA) — limites hidrográficos e drenagem.</li>
+                <li>Sentinel-2 e Landsat — imagens de satélite.</li>
+                <li>MapBiomas — mapas anuais de uso e cobertura da terra.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto independente de <a href="https://github.com/Joanageo">Joana Nascimento</a>.</p>
+        <a href="#inicio">Voltar ao início</a>
+    </footer>
+</body>
+
+</html>
+
+
+

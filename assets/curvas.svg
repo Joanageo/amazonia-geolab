@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420">
+  <defs>
+    <path id="linha" d="M0 -40 C-130 90 45 150 -120 212 S-160 376 -250 480"/>
+    <g id="grupo">
+      <use href="#linha" x="0"/>
+      <use href="#linha" x="12"/>
+      <use href="#linha" x="24"/>
+      <use href="#linha" x="36"/>
+      <use href="#linha" x="48"/>
+      <use href="#linha" x="60"/>
+      <use href="#linha" x="72"/>
+      <use href="#linha" x="84"/>
+      <use href="#linha" x="96"/>
+      <use href="#linha" x="108"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#a7e9bc" stroke-opacity=".19">
+    <use href="#grupo" x="260"/>
+    <use href="#grupo" x="380"/>
+    <use href="#grupo" x="500"/>
+    <use href="#grupo" x="620"/>
+    <use href="#grupo" x="740"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<!-- Paisagem ilustrativa original, sem função cartográfica. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 360" width="620" height="360">
+<defs>
+<pattern id="ondas" width="80" height="9" patternUnits="userSpaceOnUse"><path stroke="#ffda90" opacity=".45" d="M0 4h32m10 0h20"/></pattern>
+<path id="mata" d="M0 0l9-18 7 8 8-17 8 10 7-19 13 24 9-13 11 25Z"/>
+</defs>
+<circle cx="365" cy="171" r="132" fill="#ffbd55"/>
+<path fill="#e45b32" d="M50 188Q150 125 244 167T460 140T630 118V360H80Z"/>
+<path fill="#873d41" d="M70 200Q220 141 306 194T620 140V360H50Z"/>
+<path fill="#399797" d="M155 213H620V360H108Z"/>
+<path fill="url(#ondas)" d="M160 215H620V360H120Z"/>
+<g fill="#202442">
+<use href="#mata" x="188" y="220"/><use href="#mata" x="245" y="231"/><use href="#mata" x="452" y="208"/><use href="#mata" x="515" y="196"/><use href="#mata" x="570" y="184"/>
+<path d="M0 135Q180 192 322 234Q45 264 329 306L514 360H0ZM620 166L417 214Q720 226 510 275L304 360H620Z"/>
+<path d="M280 266q55 8 111-4l-17 14-76 1Z"/>
+<circle cx="334" cy="243" r="5"/><path d="M329 248l9-1 9 22h-23Z"/>
+<path stroke="#202442" stroke-width="3" d="M319 247l35 38"/>
+</g>
+<path fill="none" stroke="#ffda90" stroke-width="2" d="M201 90q9-4 17 5 5-9 15-10m-61 35q8-6 15 2 4-8 13-10"/>
+</svg>
