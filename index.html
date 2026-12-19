@@ -12,6 +12,18 @@
     <script defer src="vendor/dist/leaflet.js"></script>
     <script defer src="mapa.js?v=14"></script>
     <script defer src='serie.js'></script>
+<style>
+header,header nav{flex-wrap:wrap}
+.jg-langs{display:inline-flex;flex:none;gap:2px;padding:3px;background:#fffaf1;border:1px solid #ab9982;border-radius:25px;align-self:center}
+.jg-langs button{font:700 12px/1 sans-serif;letter-spacing:.04em;cursor:pointer;border:none;padding:10px 9px;background:transparent;color:#293f40;border-radius:20px;width:auto;margin:0}
+.jg-langs button:hover{background:#efdfca}
+.jg-langs button[aria-pressed=true]{background:#283f40;color:white}
+.jg-langs button:focus-visible{outline:3px solid #dc792c}
+.destaque figure{background:transparent;border-radius:0;width:100%}
+@media print{.jg-langs{display:none}}
+</style>
+<script defer src="traducoes.js"></script>
+<script defer src="idiomas.js"></script>
 </head>
 
 <body>
@@ -25,7 +37,7 @@
                 <li><a href="#monitoramento">Análises</a></li>
                 <li><a href="#fontes">Fontes</a></li>
             </ul>
-        </nav>
+        <div class="jg-langs" role="group" aria-label="Idioma"><button type="button" lang="pt" data-lang="pt" aria-label="Português">PT</button><button type="button" lang="en" data-lang="en" aria-label="English">EN</button><button type="button" lang="es" data-lang="es" aria-label="Español">ES</button></div></nav>
         <div class="capa">
             <div class="abertura">
                 <div class="rotulo"><a href="https://joanageo.github.io/">JGCN Portfólio</a> &nbsp; / &nbsp; Atlas 01</div>
